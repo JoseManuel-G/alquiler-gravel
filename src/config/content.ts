@@ -38,10 +38,12 @@ export const benefits = [
 ] as const
 
 export const steps = [
-  ["Analizamos tu vivienda", "Visitamos el inmueble, evaluamos su estado y detectamos sus oportunidades de mejora."],
-  ["Diseñamos una estrategia rentable", "Priorizamos las actuaciones según el mercado, el presupuesto y el potencial de la vivienda. Recibes una propuesta personalizada con un presupuesto detallado."],
-  ["Nos encargamos de todo", "Coordinamos a los profesionales de pintura, electricidad, carpintería, limpieza y decoración que necesite tu vivienda."],
-  ["Preparamos tu vivienda para vender", "Dejamos la vivienda lista para las fotografías, las visitas y su presentación en el mercado."],
+  ["Analizamos la vivienda", "Visitamos el inmueble y revisamos su estado, distribución, luz y presentación actual."],
+  ["Identificamos las mejoras", "Priorizamos las intervenciones asequibles que más pueden aportar a la presentación de esa vivienda."],
+  ["Diseñamos la propuesta", "Definimos qué conservar, qué actualizar y qué actuaciones dejar fuera. Recibes una propuesta ajustada a tu objetivo de venta."],
+  ["Presentamos un presupuesto cerrado", "Antes de empezar, revisas el alcance, el plazo previsto y el importe de los trabajos propuestos."],
+  ["Gestionamos las actuaciones", "Coordinamos a los profesionales necesarios, planificamos los trabajos aprobados y supervisamos el resultado."],
+  ["Preparamos la salida al mercado", "Dejamos la vivienda lista para las fotografías y las visitas, según lo acordado."],
 ] as const
 
 export const services = [
@@ -49,27 +51,31 @@ export const services = [
     name: "Análisis y estrategia",
     summary: "Una visita para entender la vivienda y elegir las mejoras que merecen la inversión.",
     items: ["Visita y evaluación del estado", "Oportunidades de mejora y potencial comercial orientativo", "Presupuesto y priorización de actuaciones"],
+    slug: "optimizacion-valor-inmobiliario",
     photo: "salon-despues",
     alt: "Salón de un piso madrileño, con parqué y distribución original",
   },
   {
     name: "Renovación estética",
     summary: "Pequeñas actuaciones que mejoran la luz, los acabados y la sensación de cuidado.",
-    items: ["Pintura de paredes y techos", "Reparaciones y restauración de suelos", "Luminarias e iluminación", "Carpintería menor, tiradores y acabados"],
+    items: ["Pintura de paredes y techos", "Pequeñas reparaciones, restauración y barnizado de suelos", "Luminarias e iluminación", "Carpintería menor, tiradores y acabados"],
+    slug: "reformas-para-vender-piso",
     photo: "cocina-despues",
     alt: "Cocina con los armarios existentes repintados y tiradores actualizados",
   },
   {
     name: "Puesta a punto",
     summary: "Espacios ordenados y despejados para que cada estancia se entienda desde la primera visita.",
-    items: ["Limpieza profesional", "Organización y despersonalización", "Retirada, traslado o almacenamiento de muebles con tu aprobación"],
+    items: ["Limpieza profesional", "Organización y despersonalización", "Retirada selectiva y coordinación de mudanzas o guardamuebles"],
+    slug: "restauracion-y-puesta-a-punto",
     photo: "recibidor-despues",
     alt: "Entrada despejada con una consola ligera y un espejo",
   },
   {
     name: "Home staging",
-    summary: "Mobiliario y decoración seleccionados para destacar la luz y las proporciones de la vivienda.",
-    items: ["Selección, alquiler y reorganización de mobiliario", "Textiles y decoración estratégica", "Distribución visual y preparación para visitas"],
+    summary: "Aprovechamos los muebles y textiles existentes y añadimos solo lo necesario para que se entienda cada estancia.",
+    items: ["Reorganización del mobiliario y retirada selectiva", "Fundas, cojines, textiles y decoración temporal", "Alquiler temporal de mobiliario cuando haga falta"],
+    slug: "home-staging-madrid",
     photo: "dormitorio-despues",
     alt: "Dormitorio con textiles neutros y decoración sencilla",
   },
@@ -77,6 +83,7 @@ export const services = [
     name: "Preparación comercial",
     summary: "Una presentación cuidada para que el anuncio muestre la vivienda con claridad.",
     items: ["Fotografía inmobiliaria profesional", "Selección de fotografías", "Descripción comercial y asesoramiento para el anuncio"],
+    slug: "preparar-vivienda-para-vender",
     photo: "salon-despues",
     alt: "Fotografía de presentación del salón con luz natural",
   },
@@ -102,7 +109,7 @@ export const commitments = [
 ]
 
 export const faqs = [
-  ["¿Cuánto cuesta el servicio?", "Depende del estado de la vivienda, la superficie y las actuaciones elegidas. Tras evaluar el inmueble, preparamos un presupuesto detallado para que puedas decidir qué aprobar."],
+  ["¿Cuánto cuesta el servicio?", "Depende del estado de la vivienda, la superficie y las actuaciones elegidas. Tras evaluar el inmueble, presentamos un presupuesto cerrado para que puedas decidir qué aprobar."],
   ["¿Cuánto tiempo tarda la puesta a punto?", "El plazo depende del alcance de los trabajos y de la disponibilidad de los profesionales. Definimos una previsión después de la visita y la revisamos contigo al concretar el proyecto."],
   ["¿Es necesario hacer una reforma integral?", "El servicio se centra en pequeñas intervenciones. Priorizamos pintura, reparaciones, iluminación, recuperación de acabados o decoración según lo que necesite la vivienda."],
   ["¿Qué ocurre con mis muebles actuales?", "Valoramos cuáles conviene conservar, reorganizar o retirar. Cualquier traslado, almacenamiento o gestión de mobiliario se acuerda primero contigo."],

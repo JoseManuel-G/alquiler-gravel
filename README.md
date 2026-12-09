@@ -1,55 +1,169 @@
 # Habita Valor
 
-Web en español para preparar viviendas antes de vender en Madrid. Incluye cuatro simulaciones visuales interactivas, una calculadora orientativa y un formulario en dos pasos con persistencia en Supabase.
+Web para preparar viviendas antes de vender en Madrid. Incluye seis páginas de servicios, un blog con ocho guías, una sección para inmobiliarias, comparadores visuales, una calculadora orientativa y un formulario en dos pasos.
+
+La marca, el dominio y los canales de contacto se editan en [src/config/site.ts](src/config/site.ts). Los servicios y artículos se amplían en [src/config/service-pages.ts](src/config/service-pages.ts) y [src/config/articles.ts](src/config/articles.ts). Las fotografías de `public/images/` se presentan como simulaciones ilustrativas. La calculadora permite comparar hipótesis de inversión y revalorización. La propuesta comercial se presupuesta de forma individual.
 
 ## Desarrollo local
 
-Requiere Node.js 22.12 o posterior. El archivo `.nvmrc` selecciona Node.js 24.
+Requiere Node.js 22.12 o posterior. El repositorio y Vercel usan Node.js 24.
 
 ```sh
 npm ci
+cp .env.example .env.local
 npm run dev
-```
-
-Abre `http://localhost:3000`. La web funciona sin credenciales. Mientras falte la configuración del formulario, la página lo indica y el endpoint responde con un error de disponibilidad para solicitudes válidas.
-
-```sh
 npm run lint
 npm run typecheck
 npm run build
-npm start
 ```
 
-## Configurar Supabase
+La web se abre en `http://localhost:3000`. La interfaz, las páginas y los comparadores se pueden revisar con la captación cerrada.
 
-1. Reutiliza el proyecto de Supabase que ya tienes configurado. En **SQL Editor**, ejecuta una vez [supabase/001_leads.sql](supabase/001_leads.sql). La migración añade las tablas `public.leads` y `public.habita_lead_limits` y la función `public.submit_habita_lead`.
-2. Usa la URL existente en `NEXT_PUBLIC_SUPABASE_URL`. Para dirigir la captación a otro proyecto, configura `HABITA_SUPABASE_URL`, que tiene prioridad. Añade `HABITA_SUPABASE_SERVER_KEY` con la clave privada `sb_secret_…` o `service_role` del proyecto seleccionado. La clave pública anterior permite acceder a las operaciones públicas de Supabase. El formulario requiere la clave privada para llamar a la función restringida. Mantén esa clave en el servidor y fuera del repositorio.
-3. La aplicación deriva una clave de limitación a partir de la clave privada. Si quieres conservar la misma clave de limitación al rotar las credenciales de Supabase, configura `HABITA_RATE_LIMIT_SECRET` con `openssl rand -hex 32`. Reinicia el servidor tras cambiar las variables o vuelve a compilar si usas una build de producción.
+## Supabase
 
-El endpoint `POST /api/leads` normaliza y valida los datos, aplica un límite de tamaño y usa un campo trampa y una clave de idempotencia. La función SQL comprueba el identificador de solicitud y aplica un límite de cinco altas en quince minutos por huella HMAC de IP. En Vercel se usa el encabezado verificado por la plataforma. Fuera de Vercel, las peticiones sin IP de confianza comparten un mismo límite. El formulario solo muestra la confirmación después de que Supabase confirme la escritura o verifique un reintento idéntico.
+1. En un proyecto nuevo, ejecuta [001_leads.sql](supabase/001_leads.sql) en **SQL Editor**. El proyecto donde ya está `public.leads` tiene aplicada esa migración.
+2. En ambos casos, aplica una vez [002_lead_notifications.sql](supabase/002_lead_notifications.sql) antes de activar la recogida de solicitudes de esta versión. Crea la cola de correo, sus permisos y un disparador para las nuevas solicitudes. Las filas anteriores se conservan.
+3. En **Table Editor → leads** puedes consultar las solicitudes. La tabla `lead_notifications` permite comprobar el estado de cada aviso interno y confirmación. Ambas quedan restringidas a los roles autorizados de Supabase.
+4. Si necesitas un entorno de pruebas separado, aplica las dos migraciones allí y configura juntos la URL y la clave privada de ese proyecto en **Preview**.
 
-Las tablas tienen RLS y los roles públicos carecen de permisos. La función también está restringida al rol de servidor. Desde **Table Editor → leads** puedes consultar las solicitudes autenticándote en el panel autorizado de Supabase. Se crean con estado `new`. Desde el panel puedes actualizarlas a `contacted` o `closed` y gestionar su supresión de acuerdo con la política de privacidad definitiva. Antes de activar la captación, define los accesos del equipo, el plazo de conservación y la limpieza periódica de las huellas de control.
+El formulario conserva la validación en cliente y servidor, el campo trampa y la idempotencia. La función de Supabase limita a cinco altas cada quince minutos por huella HMAC. Crear una solicitud y sus dos notificaciones es una única transacción de base de datos. El formulario confirma la recepción de la solicitud después del guardado. Cada correo se envía por separado después de responder y un fallo SMTP queda registrado sin revertir el alta.
 
-```sql
-delete from public.habita_lead_limits
-where window_started_at < now() - interval '1 day';
+| Estado | Significado |
+| --- | --- |
+| `pending` | El correo está en cola. Queda así si falta la configuración SMTP o la función se detiene antes de reclamarlo. |
+| `sending` | Una invocación está procesando el correo. |
+| `sent` | El servidor SMTP aceptó el mensaje. La llegada al buzón se comprueba por separado. |
+| `failed` | El envío falló y se guardó un código técnico. Se puede reintentar cuando vence la espera, con un máximo de cinco intentos. |
+| `review` | El resultado SMTP es incierto o el proceso terminó antes de registrarlo. Revisa el buzón y el registro del proveedor antes de autorizar un nuevo intento. |
+
+Los reintentos respetan la espera indicada en `next_attempt_at`. Dos invocaciones concurrentes reclaman filas distintas. Una invocación procesa hasta dos notificaciones disponibles. Cada una tiene un `Message-ID` estable derivado de su `id`. Los envíos aceptados quedan fuera de la cola de reintentos. Un estado `sending` con más de diez minutos pasa a `review` cuando el trabajador vuelve a consultar la cola.
+
+## Variables en Vercel
+
+En **consultora → Settings → Environment Variables**, elige el entorno al que corresponde cada valor. Después haz un **Redeploy** para que se apliquen los cambios. Mantén activas las variables de sistema de Vercel para detectar el entorno y distinguir las solicitudes de producción.
+
+| Variable | Valor o uso |
+| --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | URL del proyecto Supabase. Conserva la existente si el proyecto sigue siendo el mismo. |
+| `HABITA_SUPABASE_URL` | Opcional. Prioriza esta URL en el servidor si quieres apuntar a otro proyecto Supabase. |
+| `HABITA_SUPABASE_SERVER_KEY` | Clave privada `sb_secret_…` o `service_role` del mismo proyecto que la URL efectiva. Marca **Sensitive**. |
+| `HABITA_RATE_LIMIT_SECRET` | Opcional. Secreto independiente de al menos 32 caracteres para mantener estable el límite al rotar la clave de Supabase. |
+| `HABITA_CAPTURE_MODE` | `closed` por defecto. `test` permite solo la prueba protegida. `public` requiere los datos legales completos y aprobados. |
+| `HABITA_INDEXING_ENABLED` | `false` durante la preparación. Usa `true` al aprobar los textos y abrir la indexación en producción. |
+| `HABITA_TEST_TOKEN` | Secreto de al menos 32 caracteres para la prueba controlada. Solo es necesario en modo `test`. Marca **Sensitive**. |
+| `HABITA_NOTIFICATION_TOKEN` | Secreto distinto de al menos 32 caracteres para acceder al reintento de correo. Marca **Sensitive**. |
+| `SMTP_HOST` | `smtp.dondominio.com`, o el servidor de salida indicado para el buzón en DonDominio. |
+| `SMTP_PORT` | `587`, puerto documentado por DonDominio para STARTTLS. |
+| `SMTP_SECURE` | `false` en el puerto 587. Nodemailer exige STARTTLS y valida el certificado. Si el proveedor indica TLS implícito por 465, usa `true`. |
+| `SMTP_USER` | `hola@habitavalor.es`. Usa la dirección completa de la cuenta autenticada. |
+| `SMTP_PASSWORD` | Contraseña del buzón de correo. Marca **Sensitive**. |
+| `CONTACT_EMAIL` | `hola@habitavalor.es`. Destinatario del correo interno. También recibe la confirmación ficticia en modo de prueba. |
+| `NEXT_PUBLIC_GA4_ID` | Opcional. ID de medición real de la propiedad GA4. |
+| `NEXT_PUBLIC_GOOGLE_ADS_ID` | Opcional. ID de etiqueta de Google Ads de la cuenta. |
+| `NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL` | Etiqueta de la acción principal de solicitud. |
+| `NEXT_PUBLIC_GOOGLE_ADS_PHONE_LABEL` | Etiqueta de la acción secundaria de clic en teléfono. |
+| `NEXT_PUBLIC_GOOGLE_ADS_WHATSAPP_LABEL` | Etiqueta de la acción secundaria de clic en WhatsApp. |
+
+Guarda las contraseñas y tokens exclusivamente en Vercel o en tu archivo local ignorado por Git. Puedes generar los tokens con `openssl rand -hex 32`. El dominio canónico se toma de `site.url`.
+
+### DonDominio y envío
+
+En DonDominio, abre el dominio **habitavalor.es**, entra en **Correo** y localiza el buzón `hola@habitavalor.es`. Consulta la configuración de cliente del buzón. El usuario es la dirección completa y la contraseña es la del buzón. [Guía oficial de DonDominio para SMTP con STARTTLS](https://www.dondominio.com/es/help/88/como-configuro-las-cuentas-correo-en-microsoft-outlook/)
+
+Vercel permite conexiones salientes por 465 y 587. La aplicación usa Node.js y `after()` con la cola de Supabase para desacoplar el envío de la respuesta del formulario. Comprueba que DonDominio acepte los envíos autenticados desde tu despliegue. [Guía de envío de correo en Vercel](https://vercel.com/kb/guide/sending-emails-from-an-application-on-vercel)
+
+Si el proveedor rechaza las conexiones desde Vercel o el envío resulta inestable, la alternativa es un servicio transaccional por HTTPS como Resend. Configura y verifica `habitavalor.es` con los registros que indique el proveedor, conserva el correo entrante en DonDominio y sustituye el transporte en [src/lib/lead-notifications.ts](src/lib/lead-notifications.ts). Mantén el registro en Supabase y usa el identificador de notificación como clave de idempotencia cuando el proveedor la admita. [Configurar Resend con Next.js](https://resend.com/docs/send-with-nextjs)
+
+### Prueba de correo con datos ficticios
+
+1. Aplica la migración `002`, guarda las variables SMTP y un `HABITA_TEST_TOKEN`, y despliega con `HABITA_CAPTURE_MODE=test`. Para probar con las variables de Preview, usa un entorno local con un Supabase de pruebas. El comando usa el dominio canónico de producción.
+2. Ejecuta la prueba desde tu terminal. Usa el token del entorno que estés comprobando. La API solo acepta un objeto vacío y genera los datos ficticios en el servidor.
+
+```sh
+read -rsp 'HABITA_TEST_TOKEN ' HABITA_TEST_TOKEN
+export HABITA_TEST_TOKEN
+printf '\n'
+node --input-type=module <<'JS'
+import { randomUUID } from 'node:crypto'
+
+const submissionId = randomUUID()
+const response = await fetch('https://www.habitavalor.es/api/leads', {
+  method: 'POST',
+  redirect: 'error',
+  headers: {
+    'Content-Type': 'application/json',
+    'Idempotency-Key': submissionId,
+    Authorization: 'Bearer ' + process.env.HABITA_TEST_TOKEN,
+  },
+  body: '{}',
+})
+console.log('HTTP', response.status, 'Solicitud', submissionId)
+process.exitCode = response.status === 201 ? 0 : 1
+JS
+unset HABITA_TEST_TOKEN
 ```
 
-## Marca, contacto y contenidos
+3. Tras un `201`, busca el identificador en `public.leads`. En `public.lead_notifications`, comprueba que las notificaciones `internal` y `confirmation` pasan a `sent`. Revisa tu bandeja de entrada y spam. En la prueba, ambos mensajes van a `CONTACT_EMAIL`. El aviso interno lleva el asunto «Nueva solicitud de estudio | Habita Valor» y recoge los datos ficticios, la fecha y la referencia.
+4. Si una notificación está en `failed` o sigue en `pending`, corrige la causa y ejecuta el reintento cuando corresponda. Usa `review` para conciliar el resultado con el proveedor antes de tocar el estado. Si reanudas una notificación revisada, registra la decisión y devuelve la fila concreta a `failed` solo cuando hayas comprobado que carece de entrega.
 
-- Edita [src/config/site.ts](src/config/site.ts) para cambiar nombre, logotipo, zona, correo, teléfono, WhatsApp, redes y datos legales. Para el logotipo, guarda el archivo en `public/` y cambia `site.logo` a la ruta pública. Introduce el WhatsApp con prefijo internacional. Los enlaces de contacto se muestran cuando tienen datos.
-- Edita [src/config/content.ts](src/config/content.ts) para actualizar servicios, proceso, descripciones de estancias y preguntas frecuentes. Los titulares y textos de presentación se encuentran en [src/components/sections.tsx](src/components/sections.tsx).
-- Las fotografías de `public/images/` son simulaciones generadas para esta web. Cada «después» se creó editando la imagen correspondiente del «antes». Para sustituirlas, usa fotografías autorizadas de la misma estancia, tomadas desde el mismo lugar, con un encuadre y dimensiones iguales. Mantén los nombres `<estancia>-antes.webp` y `<estancia>-despues.webp`, o cambia la configuración y las referencias de las secciones. Actualiza los textos alternativos y los pies según la procedencia de las nuevas imágenes.
+```sh
+read -rsp 'HABITA_NOTIFICATION_TOKEN ' HABITA_NOTIFICATION_TOKEN
+export HABITA_NOTIFICATION_TOKEN
+printf '\n'
+node --input-type=module <<'JS'
+const response = await fetch('https://www.habitavalor.es/api/lead-notifications', {
+  method: 'POST',
+  redirect: 'error',
+  headers: { Authorization: 'Bearer ' + process.env.HABITA_NOTIFICATION_TOKEN },
+})
+console.log('HTTP', response.status, await response.json())
+process.exitCode = response.ok ? 0 : 1
+JS
+unset HABITA_NOTIFICATION_TOKEN
+```
 
-## Vercel y SEO
+## Dominio y Google Search Console
 
-1. Importa el repositorio en Vercel. Selecciona el framework **Next.js**, el directorio raíz del repositorio y Node.js 24.
-2. Conserva `NEXT_PUBLIC_SUPABASE_URL` y configura `HABITA_SUPABASE_SERVER_KEY` en los entornos de Vercel que deban recibir solicitudes. Usa un proyecto de pruebas para los entornos de vista previa donde pruebes el envío.
-3. En **Production**, establece `NEXT_PUBLIC_SITE_URL` en el dominio final, incluido `https://`. Esto habilita la URL canónica, el sitemap y la indexación. Las compilaciones sin dominio están configuradas para impedir la indexación. Los borradores legales llevan `noindex`.
-4. Despliega y comprueba el sitio con el dominio definitivo. Envía una solicitud de prueba identificada como tal y verifica su fila desde el panel de Supabase.
+- En **Vercel → Domains**, comprueba que `www.habitavalor.es` es el nombre principal y que `habitavalor.es` redirige a él. El código aplica redirecciones permanentes conservando la ruta y los parámetros desde el dominio sin www y desde los dominios de producción de Vercel. Verifica los tres hosts después de desplegar.
+- Cada página pública usa una canónica única en `https://www.habitavalor.es`, con sus propios metadatos y Open Graph. Los datos estructurados describen la organización, los servicios y los artículos.
+- Mientras el sitio esté en preparación, la web y las vistas previas devuelven `noindex` y bloquean rastreo en robots. El sitemap sigue siendo accesible para revisión técnica.
 
-## Analítica y publicación
+1. En Search Console selecciona **Añadir propiedad → Dominio**. Escribe `habitavalor.es`, sin esquema ni `www`. [Abrir Search Console](https://search.google.com/search-console/)
+2. Copia el valor `google-site-verification=…`. En **DonDominio → habitavalor.es → DNS / Zona DNS → Añadir registro**, crea un registro **TXT** para la raíz del dominio. Usa `@` si el panel lo representa así. Guarda el registro con los demás TXT existentes.
+3. Vuelve a Search Console y pulsa **Verificar**. Si aún no se ha propagado, espera y vuelve a comprobar.
+4. Cuando la indexación esté habilitada, abre **Sitemaps**, añade `https://www.habitavalor.es/sitemap.xml` y comprueba su lectura. [Abrir robots.txt](https://www.habitavalor.es/robots.txt)
+5. En **Inspección de URL**, pega la portada y las páginas de servicio prioritarias. Comprueba la URL en tiempo real y pulsa **Solicitar indexación**. Google decide cuándo rastrear e indexar cada página.
+6. En **Rendimiento → Resultados de búsqueda**, revisa clics, impresiones, CTR y posición. Usa **Consultas** para búsquedas y **Páginas** para URLs. Puedes filtrar por fechas, dispositivos y país.
+7. En **Indexación → Páginas**, revisa exclusiones, errores 404, redirecciones y avisos de canónicas. Usa **Inspección de URL** para comparar la canónica declarada y la elegida por Google. Consulta el informe **Métricas web principales** cuando haya datos de campo.
 
-[analytics.ts](src/lib/analytics.ts) emite eventos del navegador para las llamadas al estudio, inicio y éxito del formulario, WhatsApp, calculadora y comparadores. Las cargas carecen de datos del formulario. Si se incorpora una plataforma de medición, conecta el evento `habita:conversion` después de aplicar el consentimiento que corresponda. La aplicación no carga scripts de medición ni etiquetas publicitarias.
+[Verificación de propiedad en Search Console](https://support.google.com/webmasters/answer/9008080) · [Gestión de sitemaps](https://support.google.com/webmasters/answer/7451001)
 
-Antes de publicar, completa los datos reales del titular y responsable de tratamiento, NIF/CIF, domicilio, contacto de privacidad, teléfono, correo y WhatsApp. Revisa con los responsables los textos de `/aviso-legal`, `/privacidad` y `/cookies`, su plazo de conservación y la configuración de los encargados de tratamiento. Retira después la indicación de borrador de las páginas legales. Comprueba el dominio, la persistencia del formulario y la configuración de consentimiento si añades etiquetas o cookies no esenciales.
+## Google Analytics 4 y Google Ads
+
+1. En GA4, crea un **flujo de datos Web** para `https://www.habitavalor.es`. Copia el ID de medición a `NEXT_PUBLIC_GA4_ID`. El sitio registra la primera visita y los cambios de página, con origen, referente y parámetros de campaña admitidos. Revisa la medición mejorada y desactiva el envío automático de vistas por cambios de historial y las interacciones automáticas de formulario para evitar solapamientos con los eventos de la web.
+2. En Google Ads, dentro de **Objetivos → Conversiones**, crea una acción de sitio web para una **solicitud recibida** y márcala como **Principal**. Crea dos acciones **Secundarias** para **clic en WhatsApp** y **clic en teléfono**. En la configuración de etiqueta, copia el ID `AW-…` y cada etiqueta en la variable correspondiente. Si importas una acción desde GA4, evita contar esa misma acción mediante una etiqueta directa en paralelo.
+3. Tras completar y aprobar el texto de cookies y desplegar las variables, comprueba los eventos con **DebugView** o **Tiempo real** de GA4 y con **Tag Assistant**. Prueba los estados sin elegir, solo necesarias, medición, publicidad y retirada del consentimiento.
+4. Marca `generate_lead` como evento clave en GA4. Los eventos `lead_form_start`, `whatsapp_click`, `phone_click`, `email_click` y `calculator_interaction` miden interacciones. Los clics son indicadores de intención. El evento de solicitud se dispara después de recibir el `201` del formulario.
+
+La web carga la etiqueta de Google después del consentimiento correspondiente y mantiene separadas medición y publicidad. La preferencia se cambia en el pie de página. Los eventos llevan el nombre de la acción y las vistas, el contexto de navegación. Los datos introducidos en la solicitud permanecen fuera del sistema de medición.
+
+## Preparación legal y activación
+
+El aviso legal y las políticas se muestran como borradores durante esta fase. En [src/config/site.ts](src/config/site.ts), completa `site.legal` con los datos definitivos y revisados:
+
+- Titular o razón social, NIF/CIF, domicilio y contacto para ejercer derechos.
+- Base jurídica, plazo de conservación, destinatarios, encargados y posibles transferencias.
+- Procedimiento para ejercer derechos y reclamar ante la autoridad de control.
+- Inventario de cookies y almacenamiento, finalidades, duración y proveedores.
+
+Después de validar los textos, fija `site.legal.approved` en `true`. Activa la captura con `HABITA_CAPTURE_MODE=public` y la indexación con `HABITA_INDEXING_ENABLED=true` cuando corresponda. Cada una tiene su propio interruptor. Si faltan datos o aprobación, la captación pública, la indexación y las etiquetas de Google permanecen cerradas. Para la prueba ficticia usa `test`.
+
+## Comprobaciones de esta versión
+
+- Compilación de producción, TypeScript y ESLint.
+- Revisión local del sitemap, robots, canónicas, Open Graph y redirecciones de los hosts alternativos. La salida con bloqueo de indexación se comprueba durante la fase de preparación.
+- Chromium móvil y escritorio. Enlaces de correo, teléfono y WhatsApp con el texto indicado, navegación, calculadora y carga de imágenes. Revisión automática de accesibilidad en la portada, el blog, una página de servicio y un artículo.
+- Precarga local de Manrope y Playfair Display, fuentes de reserva ajustadas y comprobación de estabilidad visual en escritorio y varios anchos móviles. Los resultados son de laboratorio.
+- Ambos SQL aplicados a PostgreSQL local. Prueba del flujo contra esa base de datos y un servidor SMTP local con autenticación, TLS implícito y STARTTLS. Se comprobó el doble correo, un rechazo SMTP, la conservación de la solicitud, el reintento y la idempotencia.
+- Prueba del formulario en navegador con datos ficticios. Comprobación local de consentimiento, retirada, cambios de página y eventos de GA4 y Ads con Google interceptado. Revisión del HTML y los recursos públicos contra los valores secretos disponibles.
+- La validación de entrega a través de DonDominio desde Vercel, la aplicación de la migración nueva en Supabase remoto y las comprobaciones en las cuentas reales de Google quedan pendientes de la configuración de cada servicio.

@@ -1,4 +1,7 @@
-import { createHmac } from "node:crypto"
+import "server-only"
+import { createHmac, timingSafeEqual } from "node:crypto"
+import { createClient } from "@supabase/supabase-js"
+import { legalReady } from "@/config/site"
 
 export function leadSettings() {
   const url = process.env.HABITA_SUPABASE_URL?.trim() || process.env.NEXT_PUBLIC_SUPABASE_URL?.trim()
@@ -16,11 +19,23 @@ export function leadSettings() {
   }
 }
 
-export function siteOrigin() {
-  try {
-    const url = new URL(process.env.NEXT_PUBLIC_SITE_URL || "")
-    return url.protocol === "https:" || url.protocol === "http:" ? url.origin : null
-  } catch {
-    return null
-  }
+export function leadClient(settings: NonNullable<ReturnType<typeof leadSettings>>) {
+  return createClient(settings.url, settings.key, {
+    auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+    global: { fetch: (input, init) => fetch(input, { ...init, signal: AbortSignal.timeout(8_000) }) },
+  })
+}
+
+export function captureMode() {
+  if (process.env.HABITA_CAPTURE_MODE === "test") return "test"
+  return process.env.HABITA_CAPTURE_MODE === "public" && legalReady()
+    && (!process.env.VERCEL_ENV || process.env.VERCEL_ENV === "production") ? "public" : "closed"
+}
+
+export function hasBearer(request: Request, token: string | undefined) {
+  const authorization = request.headers.get("authorization")
+  if (!token || token.length < 32 || !authorization) return false
+  const received = Buffer.from(authorization)
+  const expected = Buffer.from(`Bearer ${token}`)
+  return received.length === expected.length && timingSafeEqual(received, expected)
 }

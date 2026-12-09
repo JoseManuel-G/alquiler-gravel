@@ -1,10 +1,11 @@
 import Image from "next/image"
 import Link from "next/link"
 import { MapPin } from "lucide-react"
-import { legalLinks, links, site } from "@/config/site"
-import { services } from "@/config/content"
+import { legalLinks, links, navigationHref, site } from "@/config/site"
+import { servicePages } from "@/config/service-pages"
 import { Navigation } from "./navigation"
-import { WhatsApp } from "./links"
+import { CookiePreferences } from "./consent"
+import { ContactLink, WhatsApp } from "./links"
 
 function Brand() {
   return <Link className="brand" href="/#inicio" aria-label={`${site.name} · Inicio`}>
@@ -32,24 +33,25 @@ export function Footer() {
         </div>
         <div>
           <h2>Explora</h2>
-          {links.slice(1).map(([label, slug]) => <Link key={slug} href={`/#${slug}`}>{label}</Link>)}
+          {links.slice(1).map(([label, slug]) => <Link key={slug} href={navigationHref(slug)}>{label}</Link>)}
+          <Link href="/#inmobiliarias">Para inmobiliarias</Link>
         </div>
         <div>
           <h2>Servicios</h2>
-          {services.map(service => <Link key={service.name} href="/#servicios">{service.name}</Link>)}
+          {servicePages.map(service => <Link key={service.slug} href={`/${service.slug}`}>{service.shortTitle}</Link>)}
         </div>
         <div>
           <h2>Contacto</h2>
           <p className="footer-location"><MapPin size={16} aria-hidden="true" />{site.area}</p>
-          {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
-          {site.phone && <a href={`tel:${site.phone.replace(/\s/g, "")}`}>{site.phone}</a>}
+          <ContactLink method="email" location="footer" />
+          <ContactLink method="phone" location="footer" />
           <WhatsApp />
           {site.socials.map(social => <a key={social.url} href={social.url}>{social.label}</a>)}
         </div>
       </div>
       <div className="footer-legal">
         <span>© {site.name}</span>
-        <nav aria-label="Información legal">{legalLinks.map(([label, slug]) => <Link key={slug} href={`/${slug}`}>{label}</Link>)}</nav>
+        <nav aria-label="Información legal">{legalLinks.map(([label, slug]) => <Link key={slug} href={`/${slug}`}>{label}</Link>)}<CookiePreferences /></nav>
       </div>
     </div>
   </footer>

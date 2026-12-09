@@ -1,5 +1,30 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from "next"
+import { site } from "./src/config/site"
+import { indexingEnabled } from "./src/lib/release"
 
-const nextConfig: NextConfig = {};
+const production = process.env.VERCEL_ENV === "production"
 
-export default nextConfig;
+const nextConfig: NextConfig = {
+  async redirects() {
+    // The production alias and Vercel's deployment URLs share the canonical host.
+    // Preview deployments keep their own URL for controlled testing.
+    const aliases = production ? site.aliases : site.aliases.slice(0, 1)
+    const hosts = aliases.map(host => host.replaceAll(".", "\\."))
+    if (production) hosts.push("[^.]+\\.vercel\\.app")
+    return hosts.map(host => ({
+      source: "/:path*",
+      has: [{ type: "host", value: host }],
+      destination: `${site.url}/:path*`,
+      permanent: true,
+    }))
+  },
+
+  async headers() {
+    return indexingEnabled() ? [] : [{
+      source: "/:path*",
+      headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+    }]
+  },
+}
+
+export default nextConfig

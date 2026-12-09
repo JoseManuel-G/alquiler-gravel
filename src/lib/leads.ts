@@ -54,7 +54,7 @@ export function validateLead(input: unknown) {
   const comments = text(data.comments)
 
   if (fullName.length < 2 || fullName.length > 100) errors.full_name = "Introduce tu nombre (entre 2 y 100 caracteres)."
-  if (email.length > 254 || !/^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/.test(email)) errors.email = "Introduce un correo electrónico válido."
+  if (!validLeadEmail(email)) errors.email = "Introduce un correo electrónico válido."
   if (!/^\+?\d{9,15}$/.test(phone)) errors.phone = "Introduce un teléfono de 9 a 15 dígitos, con prefijo si es internacional."
   const isPostal = /^\d{5}$/.test(location)
   if (location.length < 2 || location.length > 100 || (!isPostal && !/^\p{L}[\p{L}\p{M}\s.'’()-]*$/u.test(location))) errors.location = "Introduce una localidad o un código postal de cinco dígitos."
@@ -88,4 +88,13 @@ export function validateLead(input: unknown) {
       comments: comments || null,
     },
   }
+}
+
+export function validLeadEmail(email: string) {
+  const [local, domain, extra] = email.split("@")
+  return email.length <= 254 && extra === undefined
+    && /^[a-z0-9!#$%&'*+/=?^_\x60{|}~.-]{1,64}$/i.test(local)
+    && !local.startsWith(".") && !local.endsWith(".") && !local.includes("..")
+    && typeof domain === "string" && domain.includes(".")
+    && domain.split(".").every(label => /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i.test(label))
 }

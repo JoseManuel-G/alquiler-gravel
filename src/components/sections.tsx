@@ -2,9 +2,9 @@ import Image from "next/image"
 import { ArrowDown, ArrowUpRight, Check, CircleHelp, Eye, House, MapPin, Plus, TrendingUp } from "lucide-react"
 import { audiences, benefits, commitments, faqs, rooms, steps } from "@/config/content"
 import { site } from "@/config/site"
-import { leadSettings } from "@/lib/env"
+import { captureMode, leadSettings } from "@/lib/env"
 import { Comparison } from "./comparison"
-import { StudyLink } from "./links"
+import { ContactLink, StudyLink, WhatsApp } from "./links"
 import { Services } from "./services"
 import { Gallery } from "./gallery"
 import { Calculator } from "./calculator"
@@ -16,7 +16,7 @@ export function Hero() {
       <div className="hero-copy">
         <p className="eyebrow hero-location"><MapPin size={14} strokeWidth={1.65} aria-hidden="true" /> Optimización inmobiliaria · Madrid</p>
         <h1>Tu vivienda vale<br className="hero-break" /> <em>más de lo que</em><br className="hero-break" /> imaginas.</h1>
-        <p className="hero-description">Identificamos las mejoras que pueden aumentar el valor de tu vivienda antes de venderla. Diseñamos la estrategia, ejecutamos las actuaciones y gestionamos todo el proceso por ti.</p>
+        <p className="hero-description">Preparamos viviendas para vender en Madrid. Identificamos qué mejoras merecen la pena, coordinamos a los profesionales y supervisamos el resultado.</p>
         <div className="hero-actions">
           <StudyLink location="hero">Descubre el potencial de tu vivienda</StudyLink>
           <a className="text-link" href="#como-funciona">Cómo funciona <ArrowDown size={16} aria-hidden="true" /></a>
@@ -45,7 +45,7 @@ export function Benefits() {
         </div>
         <div className="intro-copy">
           <p>La decoración anticuada, los pequeños desperfectos o una presentación poco cuidada pueden influir en la primera impresión del comprador, en su oferta y en el tiempo de venta.</p>
-          <p>Identificamos las actuaciones que pueden aportar más valor y nos encargamos de ejecutarlas.</p>
+          <p>Priorizamos actuaciones asequibles y coordinamos los trabajos aprobados desde la primera visita hasta las fotografías del anuncio.</p>
         </div>
       </div>
       <div className="benefit-grid">
@@ -149,6 +149,22 @@ export function Coordination() {
   </section>
 }
 
+export function AgencySection() {
+  return <section id="inmobiliarias" className="section agencies">
+    <div className="container split-heading">
+      <div>
+        <p className="eyebrow ruled">Para inmobiliarias</p>
+        <h2>Preparamos la vivienda para que tu equipo pueda comercializarla.</h2>
+      </div>
+      <div className="intro-copy">
+        <p>Colaboramos en pisos antiguos, heredados o con una presentación mejorable. Analizamos qué actuaciones merecen la pena, preparamos un presupuesto cerrado y coordinamos a los profesionales hasta dejar el inmueble listo para las fotografías y las visitas.</p>
+        <p>La agencia conserva la relación con el propietario y la intermediación de la compraventa. Nuestro trabajo se centra en la preparación de la vivienda.</p>
+        <div className="contact-channels"><ContactLink method="email" location="agencies">Hablar sobre una colaboración</ContactLink></div>
+      </div>
+    </div>
+  </section>
+}
+
 export function Faq() {
   return <section className="section faq">
     <div className="container faq-layout">
@@ -175,8 +191,13 @@ export function Contact() {
         <h2>Descubre el verdadero potencial de tu vivienda.</h2>
         <p>Cuéntanos cómo es tu vivienda y estudiaremos qué actuaciones podrían mejorar su atractivo y potencial de venta.</p>
         <p className="contact-location"><MapPin size={17} aria-hidden="true" /> {site.area}</p>
+        <div className="contact-channels">
+          <ContactLink method="email" location="contact" />
+          <ContactLink method="phone" location="contact" />
+          <WhatsApp location="contact" />
+        </div>
       </div>
-      <LeadForm enabled={!!leadSettings()} />
+      <LeadForm enabled={captureMode() === "public" && !!leadSettings()} />
     </div>
   </section>
 }

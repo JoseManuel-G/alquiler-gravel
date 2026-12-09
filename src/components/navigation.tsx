@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { useEffect, useRef, useState } from "react"
 import { Menu, X } from "lucide-react"
-import { links } from "@/config/site"
+import { links, navigationHref } from "@/config/site"
 import { StudyLink } from "./links"
 
 export function Navigation() {
@@ -29,7 +29,7 @@ export function Navigation() {
     <nav id="navigation" className={open ? "navigation is-open" : "navigation"} aria-label="Navegación principal" onClick={event => {
       if (event.target instanceof Element && event.target.closest("a")) setOpen(false)
     }}>
-      {links.map(([label, slug]) => <Link key={slug} href={`/#${slug}`}>{label}</Link>)}
+      {links.map(([label, slug]) => <Link key={slug} href={navigationHref(slug)}>{label}</Link>)}
       <div className="mobile-study"><StudyLink location="mobile_menu">Analiza tu vivienda</StudyLink></div>
     </nav>
     <div className="header-study"><StudyLink className="button button-outline" location="header">Analiza tu vivienda</StudyLink></div>

@@ -1,8 +1,8 @@
 "use client"
 
 import Link from "next/link"
-import { ArrowRight, MessageCircle } from "lucide-react"
-import { whatsappUrl } from "@/config/site"
+import { ArrowRight, Mail, MessageCircle, Phone } from "lucide-react"
+import { emailUrl, phoneUrl, site, whatsappUrl } from "@/config/site"
 import { track } from "@/lib/analytics"
 
 export function StudyLink({ children, className = "button button-primary", location, arrow = true }: {
@@ -16,9 +16,21 @@ export function StudyLink({ children, className = "button button-primary", locat
   </Link>
 }
 
-export function WhatsApp({ floating = false }: { floating?: boolean }) {
-  if (!whatsappUrl) return null
-  return <a href={whatsappUrl} className={floating ? "whatsapp-float" : undefined} aria-label="Contactar por WhatsApp" target="_blank" rel="noopener noreferrer" onClick={() => track("whatsapp_click", { location: floating ? "float" : "footer" })}>
-    {floating ? <MessageCircle aria-hidden="true" size={23} /> : "WhatsApp"}
+export function ContactLink({ method, location, children }: {
+  method: "phone" | "email"
+  location: string
+  children?: React.ReactNode
+}) {
+  const telephone = method === "phone"
+  const Icon = telephone ? Phone : Mail
+  return <a className="contact-link" href={telephone ? phoneUrl : emailUrl}
+    onClick={() => track(telephone ? "phone_click" : "email_click", { location })}>
+    <Icon size={16} aria-hidden="true" />{children || (telephone ? site.phone : site.email)}
+  </a>
+}
+
+export function WhatsApp({ floating = false, location = "footer" }: { floating?: boolean; location?: string }) {
+  return <a href={whatsappUrl} className={floating ? "whatsapp-float" : "contact-link"} aria-label="Contactar por WhatsApp" target="_blank" rel="noopener noreferrer" onClick={() => track("whatsapp_click", { location: floating ? "float" : location })}>
+    <MessageCircle aria-hidden="true" size={floating ? 23 : 16} />{!floating && "WhatsApp"}
   </a>
 }

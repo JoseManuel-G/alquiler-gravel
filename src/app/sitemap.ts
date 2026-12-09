@@ -1,7 +1,14 @@
 import type { MetadataRoute } from "next"
-import { siteOrigin } from "@/lib/env"
+import { articles } from "@/config/articles"
+import { servicePages } from "@/config/service-pages"
+import { legalLinks, legalReady, site } from "@/config/site"
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const origin = siteOrigin()
-  return origin ? [{ url: `${origin}/` }] : []
+  const paths = [
+    "/", "/blog",
+    ...servicePages.map(service => `/${service.slug}`),
+    ...articles.map(article => `/blog/${article.slug}`),
+    ...(legalReady() ? legalLinks.map(([, slug]) => `/${slug}`) : []),
+  ]
+  return paths.map(path => ({ url: `${site.url}${path}` }))
 }

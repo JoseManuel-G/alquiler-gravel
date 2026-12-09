@@ -2,6 +2,7 @@
 
 import { ArrowUpRight, Brush, Camera, ClipboardList, Layers3, Sofa } from "lucide-react"
 import Image from "next/image"
+import Link from "next/link"
 import { useState } from "react"
 import { services } from "@/config/content"
 
@@ -28,6 +29,7 @@ export function Services() {
       <div className="service-text">
         <h3>{service.name}</h3><p>{service.summary}</p>
         <ul>{service.items.map(item => <li key={item}>{item}</li>)}</ul>
+        <Link className="text-link service-more" href={`/${service.slug}`}>Conocer el servicio <ArrowUpRight size={16} aria-hidden="true" /></Link>
       </div>
     </div>
   </div>
