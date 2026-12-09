@@ -1,5 +1,0 @@
-SKI MATCH
-
-El código de la web se publica desde main a través de la integración Vercel existente.
-Consulta README.md para la configuración del NUEVO proyecto Supabase, el esquema SQL y las variables públicas de Vercel.
-No reutilices un proyecto Supabase de otra aplicación ni publiques claves secret/service_role.

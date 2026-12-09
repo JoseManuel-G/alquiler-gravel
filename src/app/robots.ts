@@ -1,6 +1,8 @@
-import type { MetadataRoute } from "next";
+import type { MetadataRoute } from "next"
+import { siteOrigin } from "@/lib/env"
+
 export default function robots(): MetadataRoute.Robots {
-  return {
-    rules: { userAgent: "*", allow: "/", disallow: ["/cuenta", "/comunidad"] },
-  };
+  const origin = siteOrigin()
+  if (!origin) return { rules: { userAgent: "*", disallow: "/" } }
+  return { rules: { userAgent: "*", allow: "/", disallow: "/api/" }, sitemap: `${origin}/sitemap.xml` }
 }

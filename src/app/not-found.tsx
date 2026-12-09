@@ -1,17 +1,11 @@
-import Link from "next/link";
-import { MountainSnow } from "lucide-react";
+import Link from "next/link"
+import { ArrowLeft } from "lucide-react"
+
 export default function NotFound() {
-  return (
-    <main className="container section">
-      <div className="empty-state">
-        <MountainSnow size={48} />
-        <p className="kicker">FUERA DE PISTA · 404</p>
-        <h1>Esta ruta todavía no está trazada.</h1>
-        <p>Volvamos a la montaña. Tu próxima aventura te está esperando.</p>
-        <Link href="/" className="button button-coral">
-          Volver al inicio
-        </Link>
-      </div>
-    </main>
-  );
+  return <main id="contenido" className="section legal-page">
+    <div className="container">
+      <h1>Página no encontrada</h1>
+      <Link className="text-link" href="/"><ArrowLeft size={17} aria-hidden="true" /> Volver a inicio</Link>
+    </div>
+  </main>
 }
