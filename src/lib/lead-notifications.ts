@@ -67,7 +67,7 @@ function internalText(lead: Lead) {
     `Mobiliario · ${lead.furnished}`,
     `Plazo de venta · ${lead.sale_timeline}`,
     `Anunciada · ${lead.already_listed ? "Sí" : "No"}`,
-    `Privacidad · ${lead.privacy_accepted ? "Aceptada" : "Pendiente"} el ${madridDate.format(new Date(lead.privacy_accepted_at))} (Madrid)`,
+    `Lectura de la política de privacidad · ${lead.privacy_accepted ? "Confirmada" : "Pendiente"} el ${madridDate.format(new Date(lead.privacy_accepted_at))} (Madrid)`,
     "",
     "Comentarios",
     lead.comments || "Sin comentarios",

@@ -152,14 +152,11 @@ La web carga la etiqueta de Google después del consentimiento correspondiente y
 
 ## Preparación legal y activación
 
-El aviso legal y las políticas se muestran como borradores durante esta fase. Guarda el titular, el NIF y el domicilio en las variables `HABITA_LEGAL_OPERATOR`, `HABITA_LEGAL_TAX_ID` y `HABITA_LEGAL_ADDRESS` de **Production** y vuelve a desplegar. Los datos se muestran en las páginas legales que los requieren, que son públicas. Completa los textos definitivos en [src/config/legal.ts](src/config/legal.ts).
+Las páginas legales están disponibles para revisión. El titular, el NIF y el domicilio salen de `HABITA_LEGAL_OPERATOR`, `HABITA_LEGAL_TAX_ID` y `HABITA_LEGAL_ADDRESS` de **Production**. El borrador usa `hola@habitavalor.es` como contacto de privacidad y fija hasta seis meses desde la recepción para las solicitudes que no terminen en contratación.
 
-- Correo de contacto para ejercer los derechos de privacidad.
-- Base jurídica, plazo de conservación, destinatarios, encargados y posibles transferencias.
-- Procedimiento para ejercer derechos y reclamar ante la autoridad de control.
-- Inventario de cookies y almacenamiento, finalidades, duración y proveedores.
+Antes de abrir la captación, confirma que la actividad está regularizada y revisa [los textos en configuración](src/config/legal.ts), incluidas las regiones de tratamiento y las garantías de tus proveedores. Para cumplir el plazo, revisa las solicitudes sin contratación por `created_at` y gestiona su supresión al vencer los seis meses en Supabase y en las copias del correo que contienen sus datos. La revisión de vencimientos se gestiona de forma manual.
 
-Después de validar los textos, fija `policies.approved` en `true`. Activa la captura con `HABITA_CAPTURE_MODE=public` y la indexación con `HABITA_INDEXING_ENABLED=true` cuando corresponda. Cada una tiene su propio interruptor. Si faltan datos o aprobación, la captación pública, la indexación y las etiquetas de Google permanecen cerradas. Para la prueba ficticia usa `test`.
+Después de validar los textos, fija `policies.approved` en `true`. Activa la captura con `HABITA_CAPTURE_MODE=public` y la indexación con `HABITA_INDEXING_ENABLED=true` cuando corresponda. Cada una tiene su propio interruptor. Para la prueba ficticia usa `test`.
 
 ## Comprobaciones de esta versión
 

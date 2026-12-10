@@ -151,7 +151,7 @@ export function LeadForm({ enabled }: { enabled: boolean }) {
         <div className="form-full">
           <div className="privacy-input">
             <input id="lead-privacy_accepted" name="privacy_accepted" type="checkbox" required checked={values.privacy_accepted} onChange={event => update("privacy_accepted", event.currentTarget.checked)} aria-invalid={!!errors.privacy_accepted} aria-describedby={errors.privacy_accepted ? "privacy-error" : undefined} />
-            <label htmlFor="lead-privacy_accepted">He leído y acepto la <a href="/privacidad" target="_blank" rel="noopener noreferrer">política de privacidad<span className="sr-only"> (se abre en otra pestaña)</span></a>.</label>
+            <label htmlFor="lead-privacy_accepted">He leído la <a href="/privacidad" target="_blank" rel="noopener noreferrer">política de privacidad<span className="sr-only"> (se abre en otra pestaña)</span></a>.</label>
           </div>
           {errors.privacy_accepted && <small id="privacy-error" className="input-error">{errors.privacy_accepted}</small>}
         </div>

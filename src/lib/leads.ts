@@ -62,7 +62,7 @@ export function validateLead(input: unknown) {
   if (!Number.isInteger(bedrooms) || bedrooms < 0 || bedrooms > 40) errors.bedrooms = "Introduce un número entero de habitaciones entre 0 y 40."
   if (estimate !== null && (!Number.isFinite(estimate) || estimate < 0 || estimate > 100_000_000)) errors.estimated_property_value = "Introduce un importe entre 0 y 100.000.000 €."
   if (comments.length > 1_500) errors.comments = "Reduce tus comentarios a 1.500 caracteres."
-  if (data.privacy_accepted !== true) errors.privacy_accepted = "Debes aceptar la política de privacidad."
+  if (data.privacy_accepted !== true) errors.privacy_accepted = "Confirma que has leído la política de privacidad."
   if (text(data.website)) errors.website = "No se pudo validar la solicitud."
 
   for (const [field, values] of Object.entries(options) as [keyof typeof options, readonly string[]][]) {
