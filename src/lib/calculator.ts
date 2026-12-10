@@ -1,6 +1,7 @@
 export const calculatorFields = [
   { id: "value", label: "Valor actual de la vivienda", min: 0.01, max: 10_000_000, placeholder: "Ej. 300.000" },
   { id: "investment", label: "Inversión prevista en mejoras", min: 0, max: 1_000_000, placeholder: "Ej. 5.000" },
+  { id: "reference", label: "Precio de venta de viviendas similares reformadas", min: 0.01, max: 11_000_000, placeholder: "Ej. 360.000" },
 ] as const
 
 export type CalculatorField = (typeof calculatorFields)[number]
@@ -16,23 +17,18 @@ export function parseCalculatorInput(raw: string, field: CalculatorField) {
   return value >= field.min && value <= field.max ? value : null
 }
 
-export const revaluationModel = { maximumIncreaseRate: 0.15, investmentScale: 0.10 }
-
-export function calculateRevaluation(value: number, investment: number) {
+export function calculateRenovation(value: number, investment: number, reference: number | null) {
   const valueInCents = Math.round(value * 100)
   const investmentInCents = Math.round(investment * 100)
-  const investmentRate = investmentInCents / valueInCents
-  const { maximumIncreaseRate, investmentScale } = revaluationModel
-  const increaseRate = maximumIncreaseRate * -Math.expm1(-investmentRate / investmentScale)
-  const increaseInCents = Math.round(valueInCents * increaseRate)
+  const differenceInCents = reference === null ? null : Math.round(reference * 100) - valueInCents
 
   return {
-    increase: increaseInCents / 100,
-    increaseRate: increaseInCents / valueInCents,
-    finalValue: (valueInCents + increaseInCents) / 100,
-    balance: (increaseInCents - investmentInCents) / 100,
     breakEven: (valueInCents + investmentInCents) / 100,
-    investmentRate,
+    requiredIncreaseRate: investmentInCents / valueInCents,
+    comparison: differenceInCents === null ? null : {
+      priceDifference: differenceInCents / 100,
+      balance: (differenceInCents - investmentInCents) / 100,
+    },
   }
 }
 

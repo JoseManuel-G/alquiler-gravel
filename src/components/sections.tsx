@@ -111,8 +111,8 @@ export function CalculatorSection() {
     <div className="container">
       <div className="section-heading centered">
         <p className="eyebrow ruled">Calculadora</p>
-        <h2>¿Cuánto podría revalorizarse tu vivienda?</h2>
-        <p>Simula cuánto podría subir el valor de tu vivienda según lo que inviertas en mejorarla.</p>
+        <h2>¿Compensa reformar antes de vender?</h2>
+        <p>Calcula el precio al que tendrías que vender para recuperar el coste de la reforma. Si tienes un precio de venta comparable, úsalo para comprobar el saldo.</p>
       </div>
       <Calculator />
     </div>
