@@ -2,7 +2,7 @@
 
 import { Calculator as CalculatorIcon, Info } from "lucide-react"
 import { useRef, useState } from "react"
-import { calculateBreakEven, calculatorFields, euro, formatPercentage, parseCalculatorInput, type CalculatorField } from "@/lib/calculator"
+import { calculateBreakEven, calculateGrowthScenarios, calculatorFields, euro, formatPercentage, parseCalculatorInput, type CalculatorField } from "@/lib/calculator"
 import { track } from "@/lib/analytics"
 import { StudyLink } from "./links"
 
@@ -14,7 +14,8 @@ export function Calculator() {
     investment: parseCalculatorInput(values.investment, calculatorFields[1]),
   }
   const { value, investment } = amounts
-  const result = value !== null && investment !== null ? calculateBreakEven(value, investment) : null
+  const scenarios = value === null ? null : calculateGrowthScenarios(value)
+  const breakEven = value !== null && investment !== null ? calculateBreakEven(value, investment) : null
 
   function update(id: CalculatorField["id"], next: string) {
     setValues(current => ({ ...current, [id]: next }))
@@ -32,7 +33,7 @@ export function Calculator() {
           const id = `calc-${field.id}`
           const invalid = !!values[field.id].trim() && amounts[field.id] === null
           return <div key={field.id} className="calculator-field">
-            <label htmlFor={id}>{field.label}</label>
+            <label htmlFor={id}>{field.label}{field.id === "investment" && <span>Opcional</span>}</label>
             <div className="number-entry">
               <input id={id} type="text" inputMode="decimal" maxLength={14} placeholder={field.placeholder}
                 value={values[field.id]} aria-invalid={invalid} aria-describedby={invalid ? `${id}-error` : undefined}
@@ -44,18 +45,24 @@ export function Calculator() {
         })}
       </div>
       <div className="calculator-results" aria-live="polite" aria-atomic="true">
-        <h3>Precio de venta de equilibrio</h3>
-        {result ? <>
-          <p className="result-feature"><strong>{euro.format(result.price)}</strong></p>
-          <dl className="result-metrics">
-            <div><dt>Aumento necesario</dt><dd>{euro.format(result.increase)}</dd></div>
-            <div><dt>Sobre el valor actual</dt><dd>{formatPercentage(result.increaseRate)}</dd></div>
-          </dl>
-        </> : <p className="calculator-empty">Introduce los dos importes para calcular el precio de equilibrio.</p>}
+        <h3>Posible revalorización</h3>
+        <p className="calculator-method">Escenarios ilustrativos sobre el valor que indicas.</p>
+        {scenarios ? <table className="calculator-scenarios" aria-label="Escenarios de revalorización">
+          <thead><tr><th scope="col">Subida</th><th scope="col">Aumento de valor</th><th scope="col">Valor resultante</th></tr></thead>
+          <tbody>{scenarios.map(scenario => <tr key={scenario.rate}>
+            <th scope="row">+{formatPercentage(scenario.rate)}</th>
+            <td>{euro.format(scenario.increase)}</td>
+            <td>{euro.format(scenario.price)}</td>
+          </tr>)}</tbody>
+        </table> : <p className="calculator-empty">Introduce el valor de la vivienda para ver los escenarios.</p>}
+        {breakEven && <dl className="result-metrics">
+          <div><dt>Precio de equilibrio</dt><dd>{euro.format(breakEven.price)}</dd></div>
+          <div><dt>Subida necesaria para recuperar la inversión</dt><dd>{euro.format(breakEven.increase)} · {formatPercentage(breakEven.increaseRate)}</dd></div>
+        </dl>}
       </div>
     </div>
     <div className="calculator-foot">
-      <p className="notice"><Info size={19} aria-hidden="true" /> <span>El cálculo suma el valor de referencia y la inversión prevista. Los gastos de venta, financiación e impuestos pueden cambiar el resultado.</span></p>
+      <p className="notice"><Info size={19} aria-hidden="true" /> <span>El estudio personalizado valora el potencial de la vivienda según su estado, su zona y las mejoras propuestas. Para calcular el equilibrio, incluye los gastos que quieras recuperar.</span></p>
       <StudyLink location="calculator">Quiero analizar mi vivienda</StudyLink>
     </div>
   </>

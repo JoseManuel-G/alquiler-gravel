@@ -16,6 +16,20 @@ export function parseCalculatorInput(raw: string, field: CalculatorField) {
   return value >= field.min && value <= field.max ? value : null
 }
 
+const scenarioRates = [0.02, 0.04, 0.06]
+
+export function calculateGrowthScenarios(value: number) {
+  const valueInCents = Math.round(value * 100)
+  return scenarioRates.map(rate => {
+    const increaseInCents = Math.round(valueInCents * rate)
+    return {
+      rate,
+      increase: increaseInCents / 100,
+      price: (valueInCents + increaseInCents) / 100,
+    }
+  })
+}
+
 export function calculateBreakEven(value: number, investment: number) {
   return {
     price: Math.round(value * 100 + investment * 100) / 100,

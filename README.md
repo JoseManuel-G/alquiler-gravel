@@ -2,7 +2,7 @@
 
 Web para preparar viviendas antes de vender en Madrid. Incluye seis páginas de servicios, un blog con ocho guías, una sección para inmobiliarias, comparadores visuales, una calculadora orientativa y un formulario en dos pasos.
 
-La marca, el dominio y los canales de contacto se editan en [src/config/site.ts](src/config/site.ts). Los servicios y artículos se amplían en [src/config/service-pages.ts](src/config/service-pages.ts) y [src/config/articles.ts](src/config/articles.ts). Las fotografías de `public/images/` se presentan como simulaciones ilustrativas. La calculadora muestra el precio de venta de equilibrio a partir del valor actual de la vivienda y la inversión que introduce el visitante. La propuesta comercial se presupuesta de forma individual.
+La marca, el dominio y los canales de contacto se editan en [src/config/site.ts](src/config/site.ts). Los servicios y artículos se amplían en [src/config/service-pages.ts](src/config/service-pages.ts) y [src/config/articles.ts](src/config/articles.ts). Las fotografías de `public/images/` se presentan como simulaciones ilustrativas. La calculadora muestra escenarios ilustrativos de subida del 2 %, 4 % y 6 % a partir del valor que introduce el visitante. Si también indica su inversión, calcula el precio de equilibrio. La propuesta comercial se presupuesta de forma individual.
 
 ## Desarrollo local
 
