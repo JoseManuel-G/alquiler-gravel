@@ -16,11 +16,12 @@ export function Comparison({ room, hero = false }: { room: Room; hero?: boolean 
   const tracked = useRef(false)
   const descriptionId = useId()
   const sizes = imageSizes[hero ? "hero" : "gallery"]
+  const beforeImage = "beforeImage" in room ? room.beforeImage : `/images/${room.id}-antes.webp`
 
   return <div className={hero ? "comparison comparison-hero" : "comparison"} style={{ "--position": `${amount}%` } as React.CSSProperties}>
     <Image src={`/images/${room.id}-despues.webp`} alt={room.after} fill sizes={sizes} loading={hero ? "eager" : undefined} fetchPriority={hero ? "high" : undefined} />
     <div className="comparison-before">
-      <Image src={`/images/${room.id}-antes.webp`} alt={room.before} fill sizes={sizes} loading={hero ? "eager" : undefined} fetchPriority={hero ? "high" : undefined} />
+      <Image src={beforeImage} alt={room.before} fill sizes={sizes} loading={hero ? "eager" : undefined} fetchPriority={hero ? "high" : undefined} />
     </div>
     <span id={descriptionId} className="sr-only">Usa las flechas del teclado o arrastra el deslizador para comparar ambas imágenes.</span>
     <span className="comparison-badge comparison-badge-before" aria-hidden="true">Antes</span>

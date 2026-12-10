@@ -2,9 +2,10 @@ export const rooms = [
   {
     id: "salon",
     title: "Salón",
-    before: "Salón antiguo con mueble de nogal, sofá floral y parqué de mosaico desgastado",
-    after: "El mismo salón con paredes claras, el parqué restaurado y mobiliario ligero",
-    changes: "Pintura cálida, recuperación del parqué, retirada del mueble de salón y decoración con textiles ligeros.",
+    beforeImage: "/images/salon-antes-gotele.webp",
+    before: "Salón con gotelé verde apagado, mueble de nogal, sofá floral y parqué desgastado",
+    after: "El mismo salón con paredes lisas en blanco cálido, el parqué restaurado y mobiliario ligero",
+    changes: "Alisado del gotelé y pintura en blanco cálido, recuperación del parqué, retirada del mueble de salón y decoración con textiles ligeros.",
   },
   {
     id: "dormitorio",
