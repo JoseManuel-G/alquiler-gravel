@@ -2,7 +2,9 @@
 
 Web para preparar viviendas antes de vender en Madrid. Incluye seis páginas de servicios, un blog con ocho guías, una sección para inmobiliarias, comparadores visuales, una calculadora orientativa y un formulario en dos pasos.
 
-La marca, el dominio y los canales de contacto se editan en [src/config/site.ts](src/config/site.ts). Los servicios y artículos se amplían en [src/config/service-pages.ts](src/config/service-pages.ts) y [src/config/articles.ts](src/config/articles.ts). Las fotografías de `public/images/` se presentan como simulaciones ilustrativas. La calculadora muestra escenarios ilustrativos de subida del 2 %, 4 % y 6 % a partir del valor que introduce el visitante. Si también indica su inversión, calcula el precio de equilibrio. La propuesta comercial se presupuesta de forma individual.
+La marca, el dominio y los canales de contacto se editan en [src/config/site.ts](src/config/site.ts). Los servicios y artículos se amplían en [src/config/service-pages.ts](src/config/service-pages.ts) y [src/config/articles.ts](src/config/articles.ts). Las fotografías de `public/images/` se presentan como simulaciones ilustrativas. La propuesta comercial se presupuesta de forma individual.
+
+La calculadora aplica una curva exponencial ilustrativa al valor actual `V` y a la inversión prevista `I`. El aumento simulado es `V × 0,15 × (1 − exp(−(I / V) / 0,10))`. El precio de equilibrio es `V + I`, y el saldo tras la reforma es el aumento simulado menos `I`. El techo y la escala de la curva son supuestos del modelo. [src/lib/calculator.ts](src/lib/calculator.ts)
 
 ## Desarrollo local
 

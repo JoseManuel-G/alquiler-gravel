@@ -1,6 +1,6 @@
 export const calculatorFields = [
   { id: "value", label: "Valor actual de la vivienda", min: 0.01, max: 10_000_000, placeholder: "Ej. 300.000" },
-  { id: "investment", label: "Inversión prevista en mejoras", min: 0, max: 1_000_000, placeholder: "Ej. 7.000" },
+  { id: "investment", label: "Inversión prevista en mejoras", min: 0, max: 1_000_000, placeholder: "Ej. 5.000" },
 ] as const
 
 export type CalculatorField = (typeof calculatorFields)[number]
@@ -16,25 +16,23 @@ export function parseCalculatorInput(raw: string, field: CalculatorField) {
   return value >= field.min && value <= field.max ? value : null
 }
 
-const scenarioRates = [0.02, 0.04, 0.06]
+export const revaluationModel = { maximumIncreaseRate: 0.15, investmentScale: 0.10 }
 
-export function calculateGrowthScenarios(value: number) {
+export function calculateRevaluation(value: number, investment: number) {
   const valueInCents = Math.round(value * 100)
-  return scenarioRates.map(rate => {
-    const increaseInCents = Math.round(valueInCents * rate)
-    return {
-      rate,
-      increase: increaseInCents / 100,
-      price: (valueInCents + increaseInCents) / 100,
-    }
-  })
-}
+  const investmentInCents = Math.round(investment * 100)
+  const investmentRate = investmentInCents / valueInCents
+  const { maximumIncreaseRate, investmentScale } = revaluationModel
+  const increaseRate = maximumIncreaseRate * -Math.expm1(-investmentRate / investmentScale)
+  const increaseInCents = Math.round(valueInCents * increaseRate)
 
-export function calculateBreakEven(value: number, investment: number) {
   return {
-    price: Math.round(value * 100 + investment * 100) / 100,
-    increase: investment,
-    increaseRate: investment / value,
+    increase: increaseInCents / 100,
+    increaseRate: increaseInCents / valueInCents,
+    finalValue: (valueInCents + increaseInCents) / 100,
+    balance: (increaseInCents - investmentInCents) / 100,
+    breakEven: (valueInCents + investmentInCents) / 100,
+    investmentRate,
   }
 }
 

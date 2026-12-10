@@ -112,7 +112,7 @@ export function CalculatorSection() {
       <div className="section-heading centered">
         <p className="eyebrow ruled">Calculadora</p>
         <h2>¿Cuánto podría revalorizarse tu vivienda?</h2>
-        <p>Introduce el valor actual para comparar tres escenarios de subida de precio. Si añades el coste de las mejoras, verás cuánto tendría que subir para recuperar la inversión.</p>
+        <p>Simula cuánto podría subir el valor de tu vivienda según lo que inviertas en mejorarla.</p>
       </div>
       <Calculator />
     </div>
