@@ -10,9 +10,10 @@ export const rooms = [
   {
     id: "dormitorio",
     title: "Dormitorio",
-    before: "Dormitorio con cabecero de madera oscura, colcha estampada y cortinas gruesas",
-    after: "El mismo dormitorio con textiles neutros, mobiliario sencillo y luz cálida",
-    changes: "Paredes renovadas, textiles neutros, mobiliario ligero y luminarias sencillas.",
+    beforeImage: "/images/dormitorio-antes-gotele.webp",
+    before: "Dormitorio con gotelé verde apagado, cabecero de madera oscura y colcha estampada",
+    after: "El mismo dormitorio con paredes lisas y claras, textiles neutros y mobiliario sencillo",
+    changes: "Alisado del gotelé y pintura en tono claro, textiles neutros, mobiliario ligero y luminarias sencillas.",
   },
   {
     id: "cocina",
@@ -24,9 +25,10 @@ export const rooms = [
   {
     id: "recibidor",
     title: "Recibidor",
-    before: "Recibidor con consola oscura, espejo de marco clásico y paredes beige",
-    after: "El mismo recibidor con paredes claras, una consola ligera y un espejo sencillo",
-    changes: "Pintura, sustitución de la lámpara, espejo sencillo y una consola que despeja el paso.",
+    beforeImage: "/images/recibidor-antes-gotele.webp",
+    before: "Recibidor con gotelé verde apagado, consola oscura y espejo de marco clásico",
+    after: "El mismo recibidor con paredes lisas y claras, una consola ligera y un espejo sencillo",
+    changes: "Alisado del gotelé y pintura en tono claro, sustitución de la lámpara, espejo sencillo y una consola que despeja el paso.",
   },
 ] as const
 
