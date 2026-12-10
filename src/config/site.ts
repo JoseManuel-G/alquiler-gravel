@@ -11,9 +11,10 @@ export const site = {
   whatsapp: "+34689458241",
   whatsappMessage: "Hola, me gustaría recibir información sobre cómo preparar mi vivienda para venderla y mejorar su potencial de venta",
   socials: [] as { label: string; url: string }[],
+  showCalculator: false,
 }
 
-export const links = [
+export const links = ([
   ["Inicio", "inicio"],
   ["Cómo funciona", "como-funciona"],
   ["Servicios", "servicios"],
@@ -21,7 +22,7 @@ export const links = [
   ["Calculadora", "rentabilidad"],
   ["Blog", "/blog"],
   ["Contacto", "contacto"],
-] as const
+] as const).filter(([, destination]) => site.showCalculator || destination !== "rentabilidad")
 
 export const legalLinks = [
   ["Aviso legal", "aviso-legal"],

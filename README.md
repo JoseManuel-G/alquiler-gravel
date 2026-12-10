@@ -1,10 +1,10 @@
 # Habita Valor
 
-Web para preparar viviendas antes de vender en Madrid. Incluye seis páginas de servicios, un blog con ocho guías, una sección para inmobiliarias, comparadores visuales, una calculadora orientativa y un formulario en dos pasos.
+Web para preparar viviendas antes de vender en Madrid. Incluye seis páginas de servicios, un blog con ocho guías, una sección para inmobiliarias, comparadores visuales y un formulario en dos pasos.
 
 La marca, el dominio y los canales de contacto se editan en [src/config/site.ts](src/config/site.ts). Los servicios y artículos se amplían en [src/config/service-pages.ts](src/config/service-pages.ts) y [src/config/articles.ts](src/config/articles.ts). Las fotografías de `public/images/` se presentan como simulaciones ilustrativas. La propuesta comercial se presupuesta de forma individual.
 
-La calculadora suma el coste de las mejoras al valor actual para obtener el precio de equilibrio. Con un precio de venta comparable facilitado por el usuario, calcula la diferencia respecto al valor actual y el saldo después de descontar la reforma. [src/lib/calculator.ts](src/lib/calculator.ts)
+La calculadora está desactivada mediante `site.showCalculator`, que controla la sección y sus enlaces de navegación. [src/config/site.ts](src/config/site.ts)
 
 ## Desarrollo local
 
@@ -164,7 +164,7 @@ La captación pública requiere los datos del titular completos y `policies.appr
 
 - Compilación de producción, TypeScript y ESLint.
 - Revisión local del sitemap, robots, canónicas, Open Graph y redirecciones de los hosts alternativos. La salida con bloqueo de indexación se comprueba durante la fase de preparación.
-- Chromium móvil y escritorio. Enlaces de correo, teléfono y WhatsApp con el texto indicado, navegación, calculadora y carga de imágenes. Revisión automática de accesibilidad en la portada, el blog, una página de servicio y un artículo.
+- Chromium móvil y escritorio. Enlaces de correo, teléfono y WhatsApp con el texto indicado, navegación y carga de imágenes. Revisión automática de accesibilidad en la portada, el blog, una página de servicio y un artículo.
 - Precarga local de Manrope y Playfair Display, fuentes de reserva ajustadas y comprobación de estabilidad visual en escritorio y varios anchos móviles. Los resultados son de laboratorio.
 - Ambos SQL aplicados a PostgreSQL local. Prueba del flujo contra esa base de datos y un servidor SMTP local con autenticación, TLS implícito y STARTTLS. Se comprobó el doble correo, un rechazo SMTP, la conservación de la solicitud, el reintento y la idempotencia.
 - Prueba del formulario en navegador con datos ficticios. Comprobación local de consentimiento, retirada, cambios de página y eventos de GA4 y Ads con Google interceptado. Revisión del HTML y los recursos públicos contra los valores secretos disponibles.

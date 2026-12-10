@@ -27,7 +27,7 @@ export default function Home() {
     <Process />
     <ServiceSection />
     <TransformationSection />
-    <CalculatorSection />
+    {site.showCalculator && <CalculatorSection />}
     <Audience />
     <Coordination />
     <AgencySection />
