@@ -2,18 +2,18 @@ export const rooms = [
   {
     id: "salon",
     title: "Salón",
-    beforeImage: "/images/salon-antes-gotele.webp",
-    before: "Salón con gotelé verde apagado, mueble de nogal, sofá floral y parqué desgastado",
+    beforeImage: "/images/salon-antes-gotele-parque-mate.webp",
+    before: "Salón con gotelé verde apagado, parqué mate desgastado, mueble de nogal y sofá floral",
     after: "El mismo salón con paredes lisas en blanco cálido, el parqué restaurado y mobiliario ligero",
-    changes: "Alisado del gotelé y pintura en blanco cálido, recuperación del parqué, retirada del mueble de salón y decoración con textiles ligeros.",
+    changes: "Alisado del gotelé y pintura en blanco cálido, pulido del parqué, retirada del mueble de salón y decoración con textiles ligeros.",
   },
   {
     id: "dormitorio",
     title: "Dormitorio",
-    beforeImage: "/images/dormitorio-antes-gotele.webp",
-    before: "Dormitorio con gotelé verde apagado, cabecero de madera oscura y colcha estampada",
-    after: "El mismo dormitorio con paredes lisas y claras, textiles neutros y mobiliario sencillo",
-    changes: "Alisado del gotelé y pintura en tono claro, textiles neutros, mobiliario ligero y luminarias sencillas.",
+    beforeImage: "/images/dormitorio-antes-gotele-parque-mate.webp",
+    before: "Dormitorio con gotelé verde apagado, parqué mate desgastado y cabecero de madera oscura",
+    after: "El mismo dormitorio con paredes lisas y claras, el parqué pulido y textiles neutros",
+    changes: "Alisado del gotelé, pintura en tono claro y pulido del parqué, con textiles neutros, mobiliario ligero y luminarias sencillas.",
   },
   {
     id: "cocina",
@@ -25,10 +25,10 @@ export const rooms = [
   {
     id: "recibidor",
     title: "Recibidor",
-    beforeImage: "/images/recibidor-antes-gotele.webp",
-    before: "Recibidor con gotelé verde apagado, consola oscura y espejo de marco clásico",
-    after: "El mismo recibidor con paredes lisas y claras, una consola ligera y un espejo sencillo",
-    changes: "Alisado del gotelé y pintura en tono claro, sustitución de la lámpara, espejo sencillo y una consola que despeja el paso.",
+    beforeImage: "/images/recibidor-antes-gotele-parque-mate.webp",
+    before: "Recibidor con gotelé verde apagado, parqué mate desgastado y consola oscura",
+    after: "El mismo recibidor con paredes lisas y claras, el parqué pulido y una consola ligera",
+    changes: "Alisado del gotelé, pintura en tono claro y pulido del parqué, con una lámpara y un espejo nuevos y una consola que despeja el paso.",
   },
 ] as const
 
