@@ -110,9 +110,9 @@ export function CalculatorSection() {
   return <section id="rentabilidad" className="section profitability">
     <div className="container">
       <div className="section-heading centered">
-        <p className="eyebrow ruled">Calculadora de rentabilidad</p>
-        <h2>¿Cuánto podría aumentar el valor de tu vivienda?</h2>
-        <p>Prueba distintos importes para hacerte una idea de qué aumento de precio necesitarías para recuperar la inversión.</p>
+        <p className="eyebrow ruled">Calculadora</p>
+        <h2>¿Qué precio de venta cubriría la inversión?</h2>
+        <p>Introduce el valor actual de la vivienda y el coste de las mejoras que estás valorando. Verás cuánto tendría que subir el precio para recuperar esa inversión.</p>
       </div>
       <Calculator />
     </div>

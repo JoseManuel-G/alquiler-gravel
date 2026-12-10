@@ -18,7 +18,7 @@ export const links = [
   ["Cómo funciona", "como-funciona"],
   ["Servicios", "servicios"],
   ["Antes y después", "antes-y-despues"],
-  ["Rentabilidad", "rentabilidad"],
+  ["Calculadora", "rentabilidad"],
   ["Blog", "/blog"],
   ["Contacto", "contacto"],
 ] as const
