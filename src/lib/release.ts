@@ -1,6 +1,8 @@
 import { legalReady } from "../config/legal"
 
 export function indexingEnabled() {
-  return legalReady() && process.env.HABITA_INDEXING_ENABLED === "true"
-    && (!process.env.VERCEL_ENV || process.env.VERCEL_ENV === "production")
+  const deployment = process.env.VERCEL_ENV
+  const setting = process.env.HABITA_INDEXING_ENABLED?.trim()
+  const enabled = setting ? setting === "true" : deployment === "production"
+  return legalReady() && enabled && (!deployment || deployment === "production")
 }

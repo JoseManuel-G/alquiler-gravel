@@ -2,10 +2,10 @@ import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { articles } from "@/config/articles"
 import { roomImage, servicePages } from "@/config/service-pages"
-import { legalReady } from "@/config/legal"
 import { legalLinks, site } from "@/config/site"
 import { BackLink, EditorialContact, EditorialImage, EditorialLink } from "@/components/editorial"
 import { LegalPage } from "@/components/legal-page"
+import { indexingEnabled } from "@/lib/release"
 import { JsonLd, organization, pageMetadata } from "@/lib/seo"
 
 type Props = { params: Promise<{ slug: string }> }
@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!legal) notFound()
   return {
     ...pageMetadata({ title: legal[0], description: `${legal[0]} de ${site.name}.`, path: `/${slug}` }),
-    ...(!legalReady() && { robots: { index: false, follow: false } }),
+    robots: { index: false, follow: indexingEnabled() },
   }
 }
 

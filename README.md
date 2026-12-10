@@ -52,7 +52,7 @@ En **consultora → Settings → Environment Variables**, elige el entorno al qu
 | `HABITA_LEGAL_TAX_ID` | NIF del titular. Marca **Sensitive** para protegerlo en el panel de Vercel. |
 | `HABITA_LEGAL_ADDRESS` | Domicilio del titular que corresponda publicar. Marca **Sensitive**. |
 | `HABITA_CAPTURE_MODE` | En Vercel Production, el valor por defecto es `public` con los datos legales completos y aprobados. Usa `closed` para pausar el formulario y `test` para permitir solo la prueba protegida. En local y Preview se mantiene cerrado por defecto. |
-| `HABITA_INDEXING_ENABLED` | `false` durante la preparación. Usa `true` al aprobar los textos y abrir la indexación en producción. |
+| `HABITA_INDEXING_ENABLED` | Con los textos aprobados, Vercel Production permite la indexación por defecto. Usa `false` para pausarla. Preview queda fuera del índice. |
 | `HABITA_TEST_TOKEN` | Secreto de al menos 32 caracteres para la prueba controlada. Solo es necesario en modo `test`. Marca **Sensitive**. |
 | `HABITA_NOTIFICATION_TOKEN` | Secreto distinto de al menos 32 caracteres para acceder al reintento de correo. Marca **Sensitive**. |
 | `SMTP_HOST` | `smtp.dondominio.com`, o el servidor de salida indicado para el buzón en DonDominio. |
@@ -129,7 +129,7 @@ unset HABITA_NOTIFICATION_TOKEN
 
 - En **Vercel → Domains**, comprueba que `www.habitavalor.es` es el nombre principal y que `habitavalor.es` redirige a él. El código aplica redirecciones permanentes conservando la ruta y los parámetros desde el dominio sin www y desde los dominios de producción de Vercel. Verifica los tres hosts después de desplegar.
 - Cada página pública usa una canónica única en `https://www.habitavalor.es`, con sus propios metadatos y Open Graph. Los datos estructurados describen la organización, los servicios y los artículos.
-- Mientras el sitio esté en preparación, la web y las vistas previas devuelven `noindex` y bloquean rastreo en robots. El sitemap sigue siendo accesible para revisión técnica.
+- El sitemap enumera la portada, los servicios y el blog. Aviso legal, Privacidad y Cookies son accesibles desde el pie de página y llevan `noindex`. Durante la preparación, la web y las vistas previas bloquean el rastreo y disponen del sitemap para revisión técnica.
 
 1. En Search Console selecciona **Añadir propiedad → Dominio**. Escribe `habitavalor.es`, sin esquema ni `www`. [Abrir Search Console](https://search.google.com/search-console/)
 2. Copia el valor `google-site-verification=…`. En **DonDominio → habitavalor.es → DNS / Zona DNS → Añadir registro**, crea un registro **TXT** para la raíz del dominio. Usa `@` si el panel lo representa así. Guarda el registro con los demás TXT existentes.

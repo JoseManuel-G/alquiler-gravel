@@ -1,5 +1,5 @@
 import type { NextConfig } from "next"
-import { site } from "./src/config/site"
+import { legalLinks, site } from "./src/config/site"
 import { indexingEnabled } from "./src/lib/release"
 
 const production = process.env.VERCEL_ENV === "production"
@@ -20,10 +20,17 @@ const nextConfig: NextConfig = {
   },
 
   async headers() {
-    return indexingEnabled() ? [] : [{
-      source: "/:path*",
-      headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
-    }]
+    if (!indexingEnabled()) {
+      return [{
+        source: "/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      }]
+    }
+
+    return legalLinks.map(([, slug]) => ({
+      source: `/${slug}`,
+      headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }],
+    }))
   },
 }
 
