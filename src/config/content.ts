@@ -2,18 +2,18 @@ export const rooms = [
   {
     id: "salon",
     title: "Salón",
-    beforeImage: "/images/salon-antes-gotele-parque-mate.webp",
-    before: "Salón con gotelé verde apagado, parqué mate desgastado, mueble de nogal y sofá floral",
+    beforeImage: "/images/salon-antes-amueblado.webp",
+    before: "Salón con gotelé verde apagado, parqué mate, sillón estampado y mesas con revistas y adornos",
     after: "El mismo salón con paredes lisas en blanco cálido, el parqué restaurado y mobiliario ligero",
-    changes: "Alisado del gotelé y pintura en blanco cálido, pulido del parqué, retirada del mueble de salón y decoración con textiles ligeros.",
+    changes: "Alisado del gotelé, pintura en blanco cálido y pulido del parqué. Retirada del mueble de salón, el sillón y los adornos para despejar la estancia.",
   },
   {
     id: "dormitorio",
     title: "Dormitorio",
-    beforeImage: "/images/dormitorio-antes-gotele-parque-mate.webp",
-    before: "Dormitorio con gotelé verde apagado, parqué mate desgastado y cabecero de madera oscura",
+    beforeImage: "/images/dormitorio-antes-amueblado.webp",
+    before: "Dormitorio con gotelé verde apagado, parqué mate, un baúl a los pies de la cama y una silla junto a la ventana",
     after: "El mismo dormitorio con paredes lisas y claras, el parqué pulido y textiles neutros",
-    changes: "Alisado del gotelé, pintura en tono claro y pulido del parqué, con textiles neutros, mobiliario ligero y luminarias sencillas.",
+    changes: "Alisado del gotelé, pintura en tono claro y pulido del parqué. Retirada del baúl y la silla, con textiles neutros y mobiliario ligero.",
   },
   {
     id: "cocina",
@@ -25,10 +25,10 @@ export const rooms = [
   {
     id: "recibidor",
     title: "Recibidor",
-    beforeImage: "/images/recibidor-antes-gotele-parque-mate.webp",
-    before: "Recibidor con gotelé verde apagado, parqué mate desgastado y consola oscura",
+    beforeImage: "/images/recibidor-antes-amueblado.webp",
+    before: "Recibidor con gotelé verde apagado, parqué mate, un perchero con abrigos y varios muebles auxiliares",
     after: "El mismo recibidor con paredes lisas y claras, el parqué pulido y una consola ligera",
-    changes: "Alisado del gotelé, pintura en tono claro y pulido del parqué, con una lámpara y un espejo nuevos y una consola que despeja el paso.",
+    changes: "Alisado del gotelé, pintura en tono claro y pulido del parqué. Retirada del perchero y los muebles auxiliares para despejar el paso.",
   },
 ] as const
 
