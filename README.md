@@ -51,7 +51,7 @@ En **consultora → Settings → Environment Variables**, elige el entorno al qu
 | `HABITA_LEGAL_OPERATOR` | Nombre completo o razón social del titular. Variable de servidor. |
 | `HABITA_LEGAL_TAX_ID` | NIF del titular. Marca **Sensitive** para protegerlo en el panel de Vercel. |
 | `HABITA_LEGAL_ADDRESS` | Domicilio del titular que corresponda publicar. Marca **Sensitive**. |
-| `HABITA_CAPTURE_MODE` | `closed` por defecto. `test` permite solo la prueba protegida. `public` requiere los datos legales completos y aprobados. |
+| `HABITA_CAPTURE_MODE` | En Vercel Production, el valor por defecto es `public` con los datos legales completos y aprobados. Usa `closed` para pausar el formulario y `test` para permitir solo la prueba protegida. En local y Preview se mantiene cerrado por defecto. |
 | `HABITA_INDEXING_ENABLED` | `false` durante la preparación. Usa `true` al aprobar los textos y abrir la indexación en producción. |
 | `HABITA_TEST_TOKEN` | Secreto de al menos 32 caracteres para la prueba controlada. Solo es necesario en modo `test`. Marca **Sensitive**. |
 | `HABITA_NOTIFICATION_TOKEN` | Secreto distinto de al menos 32 caracteres para acceder al reintento de correo. Marca **Sensitive**. |
@@ -152,11 +152,11 @@ La web carga la etiqueta de Google después del consentimiento correspondiente y
 
 ## Preparación legal y activación
 
-Las páginas legales están disponibles para revisión. El titular, el NIF y el domicilio salen de `HABITA_LEGAL_OPERATOR`, `HABITA_LEGAL_TAX_ID` y `HABITA_LEGAL_ADDRESS` de **Production**. El borrador usa `hola@habitavalor.es` como contacto de privacidad y fija hasta seis meses desde la recepción para las solicitudes que no terminen en contratación.
+Los textos de privacidad y cookies están publicados. El titular, el NIF y el domicilio salen de `HABITA_LEGAL_OPERATOR`, `HABITA_LEGAL_TAX_ID` y `HABITA_LEGAL_ADDRESS` de **Production**. El borrador usa `hola@habitavalor.es` como contacto de privacidad y fija hasta seis meses desde la recepción para las solicitudes que no terminen en contratación.
 
 Antes de abrir la captación, confirma que la actividad está regularizada y revisa [los textos en configuración](src/config/legal.ts), incluidas las regiones de tratamiento y las garantías de tus proveedores. Para cumplir el plazo, revisa las solicitudes sin contratación por `created_at` y gestiona su supresión al vencer los seis meses en Supabase y en las copias del correo que contienen sus datos. La revisión de vencimientos se gestiona de forma manual.
 
-Después de validar los textos, fija `policies.approved` en `true`. Activa la captura con `HABITA_CAPTURE_MODE=public` y la indexación con `HABITA_INDEXING_ENABLED=true` cuando corresponda. Cada una tiene su propio interruptor. Para la prueba ficticia usa `test`.
+La captación pública requiere los datos del titular completos y `policies.approved=true`. Para probar en privado o pausar la captación, cambia `HABITA_CAPTURE_MODE` a `test` o `closed` respectivamente y vuelve a desplegar. La indexación tiene su propio ajuste, `HABITA_INDEXING_ENABLED`.
 
 ## Comprobaciones de esta versión
 

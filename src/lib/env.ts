@@ -27,9 +27,11 @@ export function leadClient(settings: NonNullable<ReturnType<typeof leadSettings>
 }
 
 export function captureMode() {
-  if (process.env.HABITA_CAPTURE_MODE === "test") return "test"
-  return process.env.HABITA_CAPTURE_MODE === "public" && legalReady()
-    && (!process.env.VERCEL_ENV || process.env.VERCEL_ENV === "production") ? "public" : "closed"
+  const production = process.env.VERCEL_ENV === "production"
+  const mode = process.env.HABITA_CAPTURE_MODE?.trim() || (production ? "public" : "closed")
+  if (mode === "test") return "test"
+  return mode === "public" && legalReady()
+    && (!process.env.VERCEL_ENV || production) ? "public" : "closed"
 }
 
 export function hasBearer(request: Request, token: string | undefined) {

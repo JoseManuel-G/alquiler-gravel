@@ -1,7 +1,7 @@
 import { site } from "./site"
 
 const policies = {
-  approved: false,
+  approved: true,
   privacyContact: site.email,
   retention: "Las solicitudes que no terminen en contratación se conservarán hasta seis meses desde su recepción. Si contratas un servicio, se conservará la información necesaria para gestionar el encargo y durante los plazos exigibles por obligaciones legales o reclamaciones.",
   processingBasis: "Atendemos las solicitudes de estudio y presupuesto sobre la base de las medidas precontractuales que pide la persona interesada (artículo 6.1.b del RGPD). El control técnico del volumen de envíos se basa en el interés legítimo de proteger el formulario frente a usos abusivos (artículo 6.1.f). La medición opcional se basa en el consentimiento que eliges en el panel de preferencias.",
