@@ -3,7 +3,7 @@ export const rooms = [
     id: "salon",
     title: "Salón",
     beforeImage: "/images/salon-antes-tv-vitrina.webp",
-    afterImage: "/images/salon-despues-tv-roble.webp",
+    afterImage: "/images/salon-despues-mismo-tv.webp",
     before: "Salón con gotelé verde apagado, parqué mate y un televisor sobre una vitrina de madera con el barniz desgastado",
     after: "El mismo salón con paredes lisas en blanco cálido, el parqué pulido y el mismo televisor sobre un mueble bajo de roble claro",
     changes: "Alisado del gotelé, pintura en blanco cálido y pulido del parqué. Se conserva el televisor y se sustituye la vitrina desgastada por un mueble bajo de roble claro.",
