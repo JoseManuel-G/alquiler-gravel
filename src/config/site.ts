@@ -11,18 +11,6 @@ export const site = {
   whatsapp: "+34689458241",
   whatsappMessage: "Hola, me gustaría recibir información sobre cómo preparar mi vivienda para venderla y mejorar su potencial de venta",
   socials: [] as { label: string; url: string }[],
-  legal: {
-    approved: false,
-    operator: "",
-    taxId: "",
-    address: "",
-    privacyContact: "",
-    retention: "",
-    processingBasis: "",
-    recipientsAndTransfers: "",
-    privacyRights: "",
-    cookieInventory: "",
-  },
 }
 
 export const links = [
@@ -48,8 +36,3 @@ export function navigationHref(destination: string) {
 export const phoneUrl = `tel:${site.phone.replace(/\s/g, "")}`
 export const emailUrl = `mailto:${site.email}`
 export const whatsappUrl = `https://wa.me/${site.whatsapp.slice(1)}?text=${encodeURIComponent(site.whatsappMessage)}`
-
-export function legalReady() {
-  const { approved, ...details } = site.legal
-  return approved && Object.values(details).every(value => value.trim())
-}

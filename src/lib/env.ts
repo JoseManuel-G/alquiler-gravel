@@ -1,7 +1,7 @@
 import "server-only"
 import { createHmac, timingSafeEqual } from "node:crypto"
 import { createClient } from "@supabase/supabase-js"
-import { legalReady } from "@/config/site"
+import { legalReady } from "@/config/legal"
 
 export function leadSettings() {
   const url = process.env.HABITA_SUPABASE_URL?.trim() || process.env.NEXT_PUBLIC_SUPABASE_URL?.trim()

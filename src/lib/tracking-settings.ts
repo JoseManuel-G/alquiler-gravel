@@ -1,4 +1,4 @@
-import { legalReady } from "@/config/site"
+import { legalReady } from "@/config/legal"
 
 function id(value: string | undefined, pattern: RegExp) {
   const clean = value?.trim() || ""

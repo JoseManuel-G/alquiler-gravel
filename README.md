@@ -48,6 +48,9 @@ En **consultora → Settings → Environment Variables**, elige el entorno al qu
 | `HABITA_SUPABASE_URL` | Opcional. Prioriza esta URL en el servidor si quieres apuntar a otro proyecto Supabase. |
 | `HABITA_SUPABASE_SERVER_KEY` | Clave privada `sb_secret_…` o `service_role` del mismo proyecto que la URL efectiva. Marca **Sensitive**. |
 | `HABITA_RATE_LIMIT_SECRET` | Opcional. Secreto independiente de al menos 32 caracteres para mantener estable el límite al rotar la clave de Supabase. |
+| `HABITA_LEGAL_OPERATOR` | Nombre completo o razón social del titular. Variable de servidor. |
+| `HABITA_LEGAL_TAX_ID` | NIF del titular. Marca **Sensitive** para protegerlo en el panel de Vercel. |
+| `HABITA_LEGAL_ADDRESS` | Domicilio del titular que corresponda publicar. Marca **Sensitive**. |
 | `HABITA_CAPTURE_MODE` | `closed` por defecto. `test` permite solo la prueba protegida. `public` requiere los datos legales completos y aprobados. |
 | `HABITA_INDEXING_ENABLED` | `false` durante la preparación. Usa `true` al aprobar los textos y abrir la indexación en producción. |
 | `HABITA_TEST_TOKEN` | Secreto de al menos 32 caracteres para la prueba controlada. Solo es necesario en modo `test`. Marca **Sensitive**. |
@@ -149,14 +152,14 @@ La web carga la etiqueta de Google después del consentimiento correspondiente y
 
 ## Preparación legal y activación
 
-El aviso legal y las políticas se muestran como borradores durante esta fase. En [src/config/site.ts](src/config/site.ts), completa `site.legal` con los datos definitivos y revisados:
+El aviso legal y las políticas se muestran como borradores durante esta fase. Guarda el titular, el NIF y el domicilio en las variables `HABITA_LEGAL_OPERATOR`, `HABITA_LEGAL_TAX_ID` y `HABITA_LEGAL_ADDRESS` de **Production** y vuelve a desplegar. Los datos se muestran en las páginas legales que los requieren, que son públicas. Completa los textos definitivos en [src/config/legal.ts](src/config/legal.ts).
 
-- Titular o razón social, NIF/CIF, domicilio y contacto para ejercer derechos.
+- Correo de contacto para ejercer los derechos de privacidad.
 - Base jurídica, plazo de conservación, destinatarios, encargados y posibles transferencias.
 - Procedimiento para ejercer derechos y reclamar ante la autoridad de control.
 - Inventario de cookies y almacenamiento, finalidades, duración y proveedores.
 
-Después de validar los textos, fija `site.legal.approved` en `true`. Activa la captura con `HABITA_CAPTURE_MODE=public` y la indexación con `HABITA_INDEXING_ENABLED=true` cuando corresponda. Cada una tiene su propio interruptor. Si faltan datos o aprobación, la captación pública, la indexación y las etiquetas de Google permanecen cerradas. Para la prueba ficticia usa `test`.
+Después de validar los textos, fija `policies.approved` en `true`. Activa la captura con `HABITA_CAPTURE_MODE=public` y la indexación con `HABITA_INDEXING_ENABLED=true` cuando corresponda. Cada una tiene su propio interruptor. Si faltan datos o aprobación, la captación pública, la indexación y las etiquetas de Google permanecen cerradas. Para la prueba ficticia usa `test`.
 
 ## Comprobaciones de esta versión
 

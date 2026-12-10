@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next"
 import { articles } from "@/config/articles"
 import { servicePages } from "@/config/service-pages"
-import { legalLinks, legalReady, site } from "@/config/site"
+import { legalReady } from "@/config/legal"
+import { legalLinks, site } from "@/config/site"
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [

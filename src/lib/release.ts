@@ -1,4 +1,4 @@
-import { legalReady } from "../config/site"
+import { legalReady } from "../config/legal"
 
 export function indexingEnabled() {
   return legalReady() && process.env.HABITA_INDEXING_ENABLED === "true"
